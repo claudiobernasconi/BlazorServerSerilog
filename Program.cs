@@ -1,10 +1,18 @@
 using BlazorServerSerilog.Components;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services.AddSerilog((sp, lc) => lc
+    .MinimumLevel.Information()
+    .WriteTo.Console()
+    .WriteTo.File(Path.Combine(builder.Environment.ContentRootPath, "Logs/log-.txt"),
+        rollingInterval: RollingInterval.Day)
+);
 
 var app = builder.Build();
 
